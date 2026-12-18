@@ -1,0 +1,95 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Rodrigo Simoes (macOS 27 port)
+import Foundation
+
+/// Converts macOS hardware virtual key codes (`NSEvent.keyCode` / Carbon kVK_*)
+/// to IBM PC/XT Set 1 make scancodes expected by the Alley Cat keyboard ISR.
+public enum XTKeyMap {
+    public static func scancode(forMacKeyCode keyCode: UInt16) -> UInt8? {
+        switch keyCode {
+        // Letters (A-Z)
+        case 0x00: 0x1E // A
+        case 0x0B: 0x30 // B
+        case 0x08: 0x2E // C
+        case 0x02: 0x20 // D
+        case 0x0E: 0x12 // E
+        case 0x03: 0x21 // F
+        case 0x05: 0x22 // G
+        case 0x04: 0x23 // H
+        case 0x22: 0x17 // I
+        case 0x26: 0x24 // J
+        case 0x28: 0x25 // K
+        case 0x25: 0x26 // L
+        case 0x2E: 0x32 // M
+        case 0x2D: 0x31 // N
+        case 0x1F: 0x18 // O
+        case 0x23: 0x19 // P
+        case 0x0C: 0x10 // Q
+        case 0x0F: 0x13 // R
+        case 0x01: 0x1F // S
+        case 0x11: 0x14 // T
+        case 0x20: 0x16 // U
+        case 0x09: 0x2F // V
+        case 0x0D: 0x11 // W
+        case 0x07: 0x2D // X
+        case 0x10: 0x15 // Y
+        case 0x06: 0x2C // Z
+
+        // Top row numbers
+        case 0x12: 0x02 // 1
+        case 0x13: 0x03 // 2
+        case 0x14: 0x04 // 3
+        case 0x15: 0x05 // 4
+        case 0x17: 0x06 // 5
+        case 0x16: 0x07 // 6
+        case 0x1A: 0x08 // 7
+        case 0x1C: 0x09 // 8
+        case 0x19: 0x0A // 9
+        case 0x1D: 0x0B // 0
+
+        // Punctuation & system keys
+        case 0x1B: 0x0C // -
+        case 0x18: 0x0D // =
+        case 0x33: 0x0E // Backspace
+        case 0x30: 0x0F // Tab
+        case 0x21: 0x1A // [
+        case 0x1E: 0x1B // ]
+        case 0x24, 0x4C: 0x1C // Return / Keypad Enter
+        case 0x29: 0x27 // ;
+        case 0x27: 0x28 // '
+        case 0x32: 0x29 // `
+        case 0x2A: 0x2B // \
+        case 0x2B: 0x33 // ,
+        case 0x2F: 0x34 // .
+        case 0x2C: 0x35 // /
+        case 0x31: 0x39 // Space
+        case 0x35: 0x01 // Escape
+
+        // Modifiers
+        case 0x3B, 0x3E: 0x1D // Control (left/right)
+        case 0x38: 0x2A       // Left Shift
+        case 0x3C: 0x36       // Right Shift
+        case 0x3A, 0x3D: 0x38 // Option -> PC Alt (special action in Alley Cat)
+
+        // Arrow keys + keypad equivalents
+        case 0x7E, 0x5B: 0x48 // Up arrow / KP 8
+        case 0x7D, 0x54: 0x50 // Down arrow / KP 2
+        case 0x7B, 0x56: 0x4B // Left arrow / KP 4
+        case 0x7C, 0x58: 0x4D // Right arrow / KP 6
+
+        // Function keys F1-F10
+        case 0x7A: 0x3B // F1
+        case 0x78: 0x3C // F2
+        case 0x63: 0x3D // F3
+        case 0x76: 0x3E // F4
+        case 0x60: 0x3F // F5
+        case 0x61: 0x40 // F6
+        case 0x62: 0x41 // F7
+        case 0x64: 0x42 // F8
+        case 0x65: 0x43 // F9
+        case 0x6D: 0x44 // F10
+
+        default: nil
+        }
+    }
+}

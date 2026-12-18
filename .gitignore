@@ -1,8 +1,11 @@
 # Build output (contains code generated from the game: never commit)
 build/
+.build/
+.swiftpm/
 out/
 dist/
 __pycache__/
+.DS_Store
 # The original game and anything derived from it
 *.EXE
 *.exe
